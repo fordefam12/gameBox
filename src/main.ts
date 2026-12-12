@@ -48,7 +48,15 @@ async function loadGame(ref: string) {
   } catch (error) {
     if (signal.aborted) return;
     main.setAttribute("aria-busy", "false");
+    if (!currentGame) {
+      // Nothing to fall back to: say so on the page instead of leaving "Loading…".
+      byId("game-title").textContent = "Game data is unavailable";
+      byId("game-description").textContent =
+        "GameBox couldn't reach its game data service. Please try again in a few minutes.";
+      byId("game-description").classList.remove("clamped");
+    }
     toast(error instanceof ApiError ? error.message : "Couldn't load that game. Check your connection.", "error");
+    console.error("GameBox: game data request failed", error);
     return;
   }
   if (signal.aborted) return;
