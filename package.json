@@ -1,0 +1,24 @@
+{
+  "name": "gamebox",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:recommender": "python3 api/recommend.py",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run && python3 -m unittest discover -s tests -p 'test_*.py'"
+  },
+  "dependencies": {
+    "chart.js": "^4.6.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "jsdom": "^31.2.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}
